@@ -1,7 +1,7 @@
-{...}: {
+{lib, ...}: {
   imports = [./common.nix ./desktop.nix];
 
-  niri.xkbOptions = "ctrl:swapcaps";
+  programs.noctalia.settings.bar.main.end = lib.mkForce ["Battery" "tray" "clock"];
 
   niri.extraConfig = ''
     output "eDP-1" {
