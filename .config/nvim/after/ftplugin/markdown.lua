@@ -1,10 +1,10 @@
 -- line wrapping
-vim.opt.wrap = true
+vim.opt_local.wrap = true
 
 -- Automatically add unordered list item on new lines
-vim.opt.formatoptions:append("tcro")
-vim.opt.comments:remove("fb:-")
-vim.opt.comments:append({ ":-", ":+", ":*" })
+vim.opt_local.formatoptions:append("tcro")
+vim.opt_local.comments:remove("fb:-")
+vim.opt_local.comments:append({ ":-", ":+", ":*" })
 
 -- Visual Mode shortcuts
 vim.keymap.set("v", "<localleader>s", 'c~~<c-r>"~~<esc>', {

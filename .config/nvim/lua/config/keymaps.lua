@@ -16,7 +16,6 @@ set_keymap("n", "k", "gk", "Up In Wrap", { noremap = true, silent = true })
 set_keymap({ "i", "v", "s" }, "jk", "<Esc>", "Map jk to Esc")
 set_keymap("n", "U", "<C-r>", "Redo")
 set_keymap("n", "<C-A>", "<cmd> %y+<cr>", "Copy whole file")
-set_keymap("n", "<Esc>", "<cmd>nohlsearch<CR>", "Clear highlights")
 
 -- Buffers
 set_keymap("n", "<leader>bb", "<cmd>e #<cr>", "Switch to other buffer")
@@ -67,8 +66,6 @@ set_keymap("n", "<S-A-j>", ":m .+1<cr>==", "Move line down")
 set_keymap("n", "<S-A-k>", ":m .-2<cr>==", "Move line up")
 set_keymap("i", "<A-j>", "<esc><cmd>m .+1<cr>==gi", "Move line down")
 set_keymap("i", "<A-k>", "<esc><cmd>m .-2<cr>==gi", "Move line up")
-set_keymap("v", "<A-j>", ":m '>+1<cr>gv=gv", "Move line down")
-set_keymap("v", "<A-k>", ":m '<-2<cr>gv=gv", "Move line up")
 
 -- marks
 set_keymap("n", "m", util.marks.add_mark, "Add mark")

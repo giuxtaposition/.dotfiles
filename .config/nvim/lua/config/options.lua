@@ -1,6 +1,3 @@
--- Undercurl
-vim.cmd([[let &t_Cs = "\e[4:3m"]])
-vim.cmd([[let &t_Ce = "\e[4:0m"]])
 vim.g.have_nerd_font = true
 
 local opt = vim.o
@@ -13,7 +10,6 @@ opt.number = true -- Show absolute line number on cursor line
 opt.tabstop = 2 -- 2 spaces for tabs
 opt.shiftwidth = 2 -- 2 spaces for indent width
 opt.expandtab = true -- Expand tab to spaces
-opt.autoindent = true -- Copy indent from current line when starting new one
 opt.smartindent = true -- Smart indenting on new lines
 
 -- Line wrapping
@@ -22,8 +18,6 @@ opt.wrap = false
 -- Search settings
 opt.ignorecase = true -- Ignore case when searching
 opt.smartcase = true -- If you include mixed case in your search, assume you want case-sensitive
-opt.hlsearch = true -- Highlight search results
-opt.incsearch = true -- Show search matches while typing
 opt.infercase = true -- Infer case in built-in completion
 vim.opt.path:append("**") -- Search in sub-directories
 vim.opt.wildignore:append({ "*/node_modules/*" }) -- Ignore node_modules when searching
@@ -33,14 +27,10 @@ opt.cursorline = true -- Highlight the current cursor line
 
 -- Appearance
 opt.termguicolors = true
-opt.background = "dark"
 opt.signcolumn = "yes" -- Show sign column so that text doesn't shift
 opt.colorcolumn = "+2" -- Draw column on the right of maximum width
 opt.winborder = "rounded"
 opt.showmode = false -- Don't show mode since we have a statusline
-
--- Backspace
-opt.backspace = "indent,eol,start" -- Allow backspace on indent, end of line or insert mode start
 
 -- Clipboard
 vim.opt.clipboard:append("unnamedplus") -- Use system clipboard as default register
@@ -76,7 +66,7 @@ opt.iskeyword = "@,48-57,_,192-255,-" -- Treat dash as `word` textobject part
 opt.foldcolumn = "1"
 opt.foldlevelstart = 99
 opt.foldtext = ""
-opt.foldmethod = "indent" -- This is the default, but I set it to LSP if available.
+opt.foldmethod = "indent" -- Fallback, set to LSP if available.
 
 -- UI characters.
 vim.opt.fillchars = {
@@ -94,4 +84,3 @@ opt.smoothscroll = true
 opt.updatetime = 250 -- Idle delay before CursorHold fires (word highlight, image preview)
 
 opt.undofile = true -- Save undo history
-opt.autoread = true -- Automatically read file when changed outside of Neovim

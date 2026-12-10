@@ -1,3 +1,7 @@
+vim.cmd("packadd! cfilter")
+vim.cmd("packadd! matchit")
+vim.cmd("packadd! nohlsearch")
+
 require("config.options")
 require("config.keymaps")
 require("config.autocmds")
