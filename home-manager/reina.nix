@@ -61,6 +61,17 @@
     fish.shellAbbrs = {
       home-update = "cd /home/giu/.dotfiles && home-manager switch --flake .#giu@reina";
       nixos-update = "cd /home/giu/.dotfiles && sudo nixos-rebuild switch --flake .#reina";
+
+      # kumiko holds the libraries, so the GUI runs there and waypipe puts it on
+      # this screen. calibre-session stops calibre-server first — the server
+      # writes metadata.db too, and two writers lose each other's changes.
+      calibre-gui = "waypipe ssh -t kumiko calibre-session";
+
+      # Uploads a book over the content server instead, leaving it running.
+      # LIBRARY_ID comes from the id list the server returns for the special
+      # library id `-`:
+      #   calibredb --with-library "http://kumiko:8080/#-" --username giu --password '<stdin>' list
+      calibre-add = "calibredb --with-library \"http://kumiko:8080/#LIBRARY_ID\" --username giu --password '<stdin>' add";
     };
   };
 
