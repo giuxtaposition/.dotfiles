@@ -57,7 +57,12 @@
           alejandra.enable = true;
           stylua.enable = true;
           prettier.enable = true;
-          shfmt.enable = true;
+          # treefmt-nix 26.11 changed the shfmt default to tabs; keep the two
+          # spaces the scripts in this repo are already written with.
+          shfmt = {
+            enable = true;
+            indent_size = 2;
+          };
         };
       });
   in {
