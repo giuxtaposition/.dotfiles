@@ -29,7 +29,7 @@
     cbonsai
 
     (pkgs.wrapFirefox
-      (pkgs.firefox-unwrapped.override {pipewireSupport = true;}) {})
+      (pkgs.firefox-unwrapped.override {withPipewire = true;}) {})
 
     qalculate-gtk
     onlyoffice-desktopeditors
