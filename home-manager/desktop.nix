@@ -6,6 +6,8 @@
   xdg.userDirs = {
     enable = true;
     createDirectories = true;
+    # Keep the pre-26.05 behaviour of exporting XDG_*_DIR into the session.
+    setSessionVariables = true;
     documents = "${config.home.homeDirectory}/Documents";
     pictures = "${config.home.homeDirectory}/Pictures";
   };

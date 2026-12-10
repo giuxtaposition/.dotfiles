@@ -16,7 +16,7 @@
   config = lib.mkIf config.noctalia-shell.enable {
     programs.noctalia = {
       enable = true;
-      package = inputs.noctalia.packages.${pkgs.system}.default;
+      package = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;
       settings = {
         shell = {
           avatar_path = "${config.home.homeDirectory}/.dotfiles/assets/avatar.jpg";
