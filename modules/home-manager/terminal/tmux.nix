@@ -172,6 +172,15 @@ in {
             # Scrollback is restored with the pane, which is the part worth
             # having back: what an agent printed before the reboot.
             set -g @resurrect-capture-pane-contents 'on'
+
+            # Without this only the default list is restored (vim, nvim, less,
+            # top, ...), so a pane that ran an agent or a dev server came back
+            # as a bare shell. The save file already records the full command
+            # line, so ':all:' re-runs whatever each pane was running. Note it
+            # re-runs it verbatim, including anything typed by hand before the
+            # last save; swap for an explicit list like 'claude "~pnpm"' to
+            # narrow it.
+            set -g @resurrect-processes ':all:'
           '';
         }
         {

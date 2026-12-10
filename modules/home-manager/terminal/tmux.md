@@ -160,10 +160,15 @@ tmux-resurrect writes the session layout, and tmux-continuum drives it:
 
 State goes to `~/.local/share/tmux/resurrect/`. Sessions, windows, their names,
 and their working directories come back; scrollback comes back too
-(`@resurrect-capture-pane-contents`). Programs are **not** restored unless they
-are on resurrect's default list (nvim, less, man, top, …) — coding agents are
-not, which is what you want: a restore gives you the worktree windows without
-six agents resuming at once.
+(`@resurrect-capture-pane-contents`). Programs come back too: resurrect's
+default list is only nvim, less, man, top and a few others, so
+`@resurrect-processes` is set to `:all:` and every pane re-runs the command
+line recorded in the save file — `claude --resume`, `pnpm start:dev`, and so
+on. That means six agents and their dev servers do resume at once after a
+boot. To go back to layout-only, set it to `false`; to pick a middle ground,
+list the commands instead: `set -g @resurrect-processes 'claude "~pnpm"'`,
+where a bare word matches the start of the command and `~` matches anywhere
+in it.
 
 Continuum saves every 15 minutes and restores on server start, which in
 practice means the first terminal opened after a boot.
