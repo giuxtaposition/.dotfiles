@@ -6,6 +6,9 @@ vim.pack.add({
     src = "https://github.com/saghen/blink.cmp",
     version = vim.version.range("^1"),
   },
+  {
+    src = "https://github.com/moyiz/blink-emoji.nvim",
+  },
 })
 
 require("blink.cmp").setup({
@@ -50,9 +53,10 @@ require("blink.cmp").setup({
     },
   },
   sources = {
-    default = { "lsp", "path", "snippets", "buffer", "lazydev" },
+    default = { "lsp", "path", "snippets", "buffer", "lazydev", "emoji" },
     providers = {
       lazydev = { name = "LazyDev", module = "lazydev.integrations.blink", fallbacks = { "lsp" } },
+      emoji = { name = "Emoji", module = "blink-emoji", score_offset = 15, opts = { insert = true } },
       i18n = { name = "i18n", module = "config.i18n-completion" },
       path = {
         opts = {
@@ -64,10 +68,10 @@ require("blink.cmp").setup({
       },
     },
     per_filetype = {
-      typescript = { "lsp", "path", "snippets", "buffer", "lazydev", "i18n" },
-      typescriptreact = { "lsp", "path", "snippets", "buffer", "lazydev", "i18n" },
-      javascript = { "lsp", "path", "snippets", "buffer", "lazydev", "i18n" },
-      javascriptreact = { "lsp", "path", "snippets", "buffer", "lazydev", "i18n" },
+      typescript = { "lsp", "path", "snippets", "buffer", "lazydev", "i18n", "emoji" },
+      typescriptreact = { "lsp", "path", "snippets", "buffer", "lazydev", "i18n", "emoji" },
+      javascript = { "lsp", "path", "snippets", "buffer", "lazydev", "i18n", "emoji" },
+      javascriptreact = { "lsp", "path", "snippets", "buffer", "lazydev", "i18n", "emoji" },
     },
   },
   signature = {
